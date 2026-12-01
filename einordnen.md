@@ -133,9 +133,13 @@ die Kacheln nach Projektphase stehen und sich als Checkliste exportieren lassen.
 ## 7. Erneut ausführen
 
 Gibt es `LANDKARTE.md` schon, lies sie zuerst. Prüfe jeden Beleg gegen den heutigen Stand und
-nenne die Abweichungen als Liste: welche Antwort sich ändern würde und warum. Überschreibe die
-Datei erst, wenn die Person zugestimmt hat. Antworten, die damals nachgefragt wurden, übernimmst
-du, solange nichts dagegen spricht.
+nenne die Abweichungen als Liste: welche Antwort sich ändern würde und warum, und welcher Beleg
+nicht mehr an seiner Stelle steht. Antworten, die damals nachgefragt wurden, übernimmst du,
+solange nichts dagegen spricht.
+
+Jede Änderung an der Datei braucht die Zustimmung der Person, auch wenn sich nur ein Beleg
+verschoben hat. Ohne Zustimmung schreibst du nichts und meldest nur die Abweichungen. Mit
+Zustimmung schreibst du die Datei neu, mit dem heutigen Datum als Stand.
 
 ## Erkennungshinweise
 
