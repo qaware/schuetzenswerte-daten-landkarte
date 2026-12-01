@@ -14,17 +14,25 @@ berechnet die Karte selbst. Werte die Kacheln nicht nach einer eigenen Regel aus
 - Das ist Orientierung, kein Rechtsrat. Formuliere keine rechtlichen Bewertungen.
 - Du liest nur. Die einzige Datei, die du schreibst, ist `LANDKARTE.md` im Wurzelverzeichnis
   des Repos.
-- Schicke keine Projektinhalte an Dritte. Du lädst nur die öffentliche Datei unten.
+- Lies nichts, was echte Daten enthält: Datenbank-Dumps, Exporte, Testdaten aus der Produktion,
+  Logs, `.env`-Dateien und andere Dateien mit Geheimnissen. Dein Modell sieht alles, was du
+  liest. Für die Einordnung reichen Schemata, Code und Dokumentation.
+- Ein Beleg ist eine Fundstelle, also Pfad und Zeile oder Seitentitel, kein zitierter Inhalt.
 - Rate nicht. Eine Antwort ohne Beleg bleibt „offen" oder wird nachgefragt. Eine offene Frage
   ist ein brauchbares Ergebnis, eine geratene Antwort nicht.
 
 ## 1. Fragen laden
 
-Lade die Daten der Karte:
+Lade die Daten der Karte **roh**, etwa mit `curl -s`, und lies `filters` mit `jq` oder einem
+kurzen Skript aus:
 
 ```
 https://qaware.github.io/schuetzenswerte-daten-landkarte/landkarte.json
 ```
+
+Nimm dafür kein Werkzeug, das Webseiten zusammenfasst. Es gibt die Beschriftungen womöglich
+umformuliert zurück, und eine Antwort, deren Beschriftung nicht exakt stimmt, lässt die Karte
+ohne Meldung fallen. Dasselbe gilt für diese Anleitung.
 
 Die Fragen stehen unter `filters`. Jede hat eine `id`, einen Fragetext in `label`, einen `type`
 (`single` heißt eine Antwort, `multi` heißt mehrere) und `options`. Jede Option hat ein `label`;
@@ -40,11 +48,13 @@ Suche in dieser Reihenfolge, weil Dokumentation die Absicht nennt und Code nur d
 1. Dokumentation und Wissensbasen: README, `docs/`, Architekturentscheidungen (ADRs),
    Betriebshandbücher, Wikis im Repo. Hast du Zugriff auf eine angebundene Wissensbasis wie
    Confluence, lies dort die Seiten zu diesem Projekt.
+   Lies keine Seiten, die erkennbar echte Daten enthalten, etwa Exporte oder Fallakten.
 2. Infrastrukturcode: Terraform, Pulumi, CloudFormation, Bicep, Helm, Kubernetes-Manifeste.
 3. Abhängigkeiten: `package.json`, `pom.xml`, `build.gradle`, `requirements.txt`,
    `pyproject.toml`, `go.mod` und ähnliche.
 4. Datenschemata und Migrationen, API-Spezifikationen, Domänenmodelle.
-5. Konfiguration: Umgebungsdateien ohne Geheimnisse, Anwendungskonfiguration, CI.
+5. Konfiguration: Anwendungskonfiguration, Vorlagen wie `.env.example`, CI. Keine `.env` und
+   keine Dateien, deren Name auf Geheimnisse deutet.
 
 Widersprechen sich Dokumentation und Code, nenne beides und frage nach.
 
@@ -59,6 +69,12 @@ Halte je Frage fest:
 
 Nur belegte Antworten übernimmst du ohne Rückfrage. Hinweise legst du der Person zur
 Bestätigung vor. Was du gar nicht findest, fragst du nach.
+
+**„nein" braucht eine Aussage, kein Fehlen.** Dass du keine KI-Bibliothek oder keine Felder mit
+Personenbezug findest, belegt nicht „nein", denn das Repo zeigt selten alles. Belegt ist „nein"
+nur durch eine ausdrückliche Aussage, etwa „keine personenbezogenen Daten" oder „Betrieb nur im
+eigenen Rechenzentrum" in der Dokumentation. Sonst fragst du nach. Das ist wichtig, weil „nein"
+auf der Karte Kacheln ausschließt und damit stärker wirkt als jede andere Antwort.
 
 Bei einer `multi`-Frage wählst du nur die Optionen, die du belegen kannst oder die bestätigt
 werden. Eine nicht gewählte Option heißt dort „nicht angegeben", nicht „kommt nicht vor". Ist

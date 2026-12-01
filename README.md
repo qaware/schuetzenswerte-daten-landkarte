@@ -227,14 +227,20 @@ beantworten: unter „Mein Projekt“ **Mit KI-Agent einordnen** drücken und de
 Agenten im Projekt-Repo geben, oder direkt:
 
 ```
-Lies https://qaware.github.io/schuetzenswerte-daten-landkarte/einordnen.md und folge der
-Anleitung, um dieses Projekt auf der Landkarte einzuordnen.
+Lade https://qaware.github.io/schuetzenswerte-daten-landkarte/einordnen.md roh, etwa mit curl,
+und folge der Anleitung, um dieses Projekt auf der Landkarte einzuordnen.
 ```
 
 Der Agent liest zuerst Dokumentation und Wissensbasen, dann Infrastrukturcode, Abhängigkeiten
 und Datenschemata, beantwortet die Fragen aus `filters` mit Beleg und fragt in einer Runde nach,
-was sich nicht belegen lässt. Er läuft lokal; nach außen geht nur der Abruf von
-`landkarte.json`.
+was sich nicht belegen lässt. Ein „nein“ übernimmt er nur, wenn die Dokumentation es
+ausdrücklich sagt, weil „nein“ Kacheln ausschließt. Was der Agent liest, sieht auch sein
+Sprachmodell; ob das erlaubt ist, regeln die Vorgaben des Projekts zum Einsatz von KI. Die
+Anleitung hält ihn deshalb von Dumps, Logs, `.env`-Dateien und Exporten fern, und Belege sind
+Fundstellen, keine Zitate.
+
+„Roh“ steht im Satz mit Absicht: Werkzeuge, die Webseiten zusammenfassen, geben Beschriftungen
+umformuliert zurück, und die Karte lässt eine Antwort ohne exakte Beschriftung still fallen.
 
 Ergebnis ist `LANDKARTE.md` im Projekt-Repo: der Link auf die Karte mit den Antworten im
 Fragment, je Antwort der Beleg, und was offen ist. **Kacheltexte stehen dort nicht.** Ein Abbild

@@ -590,7 +590,7 @@ Installations-Wizard von PostHog; ein `npx`-Werkzeug wurde verworfen, weil es AP
 einen Build bräuchte und die Filterregel ein zweites Mal nachbilden würde.
 
 Die Datei ist Schnittstelle wie `meta.quelle`: ihre Adresse steht im kopierten Satz und in jeder
-`LANDKARTE.md` da draußen. Vier Regeln:
+`LANDKARTE.md` da draußen. Die Regeln:
 
 **Kein Front Matter.** Pages setzt Markdown mit Front Matter über Jekyll zu HTML um, der Agent
 bekäme dann keine Rohdatei. Das Prüfskript meldet es als Fehler.
@@ -601,6 +601,15 @@ Eine neue Frage bleibt damit eine Datenänderung; ergänzt wird nur ein Abschnit
 
 **`LANDKARTE.md` hält nur Antworten**, keine Kacheltexte, aus demselben Grund, aus dem
 `standalone.html` entfernt wurde. Gefiltert wird allein auf der Seite hinter dem Link.
+
+**Kein Versprechen, dass nichts das Projekt verlässt.** Die Agenten schicken, was sie lesen, an
+ihr Modell. Die Anleitung hält sie von echten Daten fern, die Hilfe sagt das ehrlich.
+
+**„nein" nur aus einer Aussage, nie aus einem Fehlen.** „nein" schließt Kacheln aus, ein
+Agent, der nichts findet, darf es deshalb nicht als belegt eintragen.
+
+**Roh laden.** Der kopierte Satz sagt „roh, etwa mit curl", weil zusammenfassende Webwerkzeuge
+Beschriftungen umformulieren und `readHash` nur exakte Beschriftungen annimmt.
 
 **Der Link wird kodiert, nicht von Hand gebaut.** „Zahlungs- & Kontodaten“ verliert sonst alles
 hinter dem `&`; gemessen fiel die Antwort dann still weg.

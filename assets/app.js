@@ -529,8 +529,8 @@ function copyLink(button) {
    wird wie diese öffentlich ausgeliefert, die Adresse kommt deshalb aus meta.quelle. */
 function agentPrompt() {
   const basis = state.data.meta.quelle.replace(/landkarte\.json$/, '');
-  return `Lies ${basis}einordnen.md und folge der Anleitung, um dieses Projekt auf der `
-    + 'Landkarte einzuordnen.';
+  return `Lade ${basis}einordnen.md roh, etwa mit curl, und folge der Anleitung, um dieses `
+    + 'Projekt auf der Landkarte einzuordnen.';
 }
 
 function copyAgentPrompt(button) {
@@ -1367,8 +1367,9 @@ function openHelp() {
     el('p', '„Mit KI-Agent einordnen“ kopiert eine Anweisung für einen KI-Agenten, der in '
       + 'deinem Projekt-Repo arbeitet. Er liest zuerst die Dokumentation und Wissensbasen, dann '
       + 'Infrastrukturcode, Abhängigkeiten und Datenschemata, beantwortet die Fragen mit Beleg '
-      + 'und fragt nur nach, was sich dort nicht belegen lässt. Er läuft bei dir, es verlässt '
-      + 'also nichts dein Projekt. Am Ende schreibt er eine kurze Datei LANDKARTE.md mit dem '
+      + 'und fragt nur nach, was sich dort nicht belegen lässt. Was er liest, sieht auch sein '
+      + 'Sprachmodell; ob das für dein Projekt erlaubt ist, regeln eure Vorgaben zum Einsatz von '
+      + 'KI. Echte Daten wie Dumps oder Logs liest er deshalb nicht. Am Ende schreibt er eine kurze Datei LANDKARTE.md mit dem '
       + 'Link auf diese Karte, den Antworten und ihren Belegen. Kacheltexte kopiert er nicht, '
       + 'die stehen hier und bleiben hier aktuell.'));
 
