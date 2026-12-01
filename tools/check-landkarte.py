@@ -187,7 +187,29 @@ def main(path=None):
                 warnings.append(f"Inseln {names[i]} und {names[j]}: nur {d} Zellen Abstand, "
                                 f"die Küstenlinien verschmelzen ab etwa 5.")
 
+    check_einordnen(data, problems, warnings)
     return report(problems, warnings)
+
+
+def check_einordnen(data, problems, warnings):
+    """einordnen.md ist die Anleitung für Agenten, die ein Projekt einordnen.
+
+    Die Fragen liest der Agent aus `filters`, die Anleitung trägt nur Erkennungshinweise je
+    Frage. Fehlt einer, funktioniert die Einordnung trotzdem, aber schlechter; deshalb ein
+    Hinweis und kein Fehler. Front Matter würde Jekyll auf Pages zu HTML umsetzen, und dann
+    bekäme der Agent keine Rohdatei mehr.
+    """
+    path = ROOT / "einordnen.md"
+    if not path.exists():
+        problems.append("einordnen.md fehlt")
+        return
+    text = path.read_text(encoding="utf-8")
+    if text.startswith("---"):
+        problems.append("einordnen.md darf keinen Front Matter tragen (Jekyll)")
+    headings = set(re.findall(r"^### (\S+)\s*$", text, re.M))
+    for q in data["filters"]:
+        if q["id"] not in headings:
+            warnings.append(f"einordnen.md: kein Erkennungshinweis für Frage {q['id']}")
 
 
 def report(problems, warnings):

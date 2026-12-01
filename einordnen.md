@@ -1,0 +1,181 @@
+# Ein Projekt auf der Landkarte einordnen
+
+Diese Anleitung richtet sich an einen KI-Agenten, der in einem Projekt-Repo arbeitet. Sie führt
+dazu, die Fragen der Landkarte „Umgang mit besonders schützenswerten Daten" für dieses Projekt zu
+beantworten, und zwar vorrangig aus der Dokumentation und dem Code. Die Person, die dich
+beauftragt hat, fragst du nur nach dem, was sich dort nicht belegen lässt.
+
+Das Ergebnis ist ein Link auf die Karte, in dem die Antworten stehen, und eine kurze Datei
+`LANDKARTE.md` im Repo mit diesen Antworten und ihren Belegen. Welche Kacheln daraus folgen,
+berechnet die Karte selbst. Werte die Kacheln nicht nach einer eigenen Regel aus.
+
+## Rahmen
+
+- Das ist Orientierung, kein Rechtsrat. Formuliere keine rechtlichen Bewertungen.
+- Du liest nur. Die einzige Datei, die du schreibst, ist `LANDKARTE.md` im Wurzelverzeichnis
+  des Repos.
+- Schicke keine Projektinhalte an Dritte. Du lädst nur die öffentliche Datei unten.
+- Rate nicht. Eine Antwort ohne Beleg bleibt „offen" oder wird nachgefragt. Eine offene Frage
+  ist ein brauchbares Ergebnis, eine geratene Antwort nicht.
+
+## 1. Fragen laden
+
+Lade die Daten der Karte:
+
+```
+https://qaware.github.io/schuetzenswerte-daten-landkarte/landkarte.json
+```
+
+Die Fragen stehen unter `filters`. Jede hat eine `id`, einen Fragetext in `label`, einen `type`
+(`single` heißt eine Antwort, `multi` heißt mehrere) und `options`. Jede Option hat ein `label`;
+die Option mit `neutral: true` heißt „offen" und bedeutet: nicht beantwortet.
+
+Nimm die Fragen und Antwortmöglichkeiten **nur von dort**, nicht aus dieser Anleitung und nicht
+aus dem Gedächtnis. Sie ändern sich, und der Link funktioniert nur mit den exakten Beschriftungen.
+
+## 2. Quellen
+
+Suche in dieser Reihenfolge, weil Dokumentation die Absicht nennt und Code nur den Stand:
+
+1. Dokumentation und Wissensbasen: README, `docs/`, Architekturentscheidungen (ADRs),
+   Betriebshandbücher, Wikis im Repo. Hast du Zugriff auf eine angebundene Wissensbasis wie
+   Confluence, lies dort die Seiten zu diesem Projekt.
+2. Infrastrukturcode: Terraform, Pulumi, CloudFormation, Bicep, Helm, Kubernetes-Manifeste.
+3. Abhängigkeiten: `package.json`, `pom.xml`, `build.gradle`, `requirements.txt`,
+   `pyproject.toml`, `go.mod` und ähnliche.
+4. Datenschemata und Migrationen, API-Spezifikationen, Domänenmodelle.
+5. Konfiguration: Umgebungsdateien ohne Geheimnisse, Anwendungskonfiguration, CI.
+
+Widersprechen sich Dokumentation und Code, nenne beides und frage nach.
+
+## 3. Antworten mit Beleg
+
+Halte je Frage fest:
+
+- die Antwort, exakt als `label` einer Option, bei `multi` gegebenenfalls mehrere,
+- den Beleg: Dateipfad mit Zeile oder Seitentitel der Wissensbasis,
+- die Sicherheit: **belegt**, wenn der Beleg die Antwort trägt, oder **Hinweis**, wenn er sie
+  nur nahelegt.
+
+Nur belegte Antworten übernimmst du ohne Rückfrage. Hinweise legst du der Person zur
+Bestätigung vor. Was du gar nicht findest, fragst du nach.
+
+Bei einer `multi`-Frage wählst du nur die Optionen, die du belegen kannst oder die bestätigt
+werden. Eine nicht gewählte Option heißt dort „nicht angegeben", nicht „kommt nicht vor".
+
+## 4. Nachfragen
+
+Stelle alle verbleibenden Fragen in **einer** Runde, nicht einzeln. Nenne je Frage die
+Antwortmöglichkeiten aus `options`, deine Hinweise mit Beleg, falls es welche gibt, und sage
+ausdrücklich, dass „offen" eine zulässige Antwort ist. Wer etwas nicht weiß, soll nicht raten
+müssen.
+
+## 5. Link bauen
+
+Die Adresse der Karte ist:
+
+```
+https://qaware.github.io/schuetzenswerte-daten-landkarte/
+```
+
+Die Antworten stehen im Fragment hinter `#`, kodiert wie ein Formular-Query
+(`application/x-www-form-urlencoded`, etwa mit `URLSearchParams` oder `urllib.parse.urlencode`):
+
+- Schlüssel ist die `id` der Frage, Wert das `label` der Option.
+- Bei `multi` steht der Schlüssel je gewählter Option einmal.
+- Unbeantwortete Fragen, also „offen", lässt du weg.
+
+Ein erfundenes Beispiel, Branche Bank, personenbezogene Daten, zwei Datenarten, Cloud:
+
+```
+https://qaware.github.io/schuetzenswerte-daten-landkarte/#branche=Bank&pb=ja&daten=Zahlungs-+%26+Kontodaten&daten=Daten+von+Berufsgeheimnistr%C3%A4gern+%28%C2%A7+203%29&cloud=ja
+```
+
+Kodiere nicht von Hand. Das `&` in „Zahlungs- & Kontodaten" würde sonst den Wert abschneiden.
+
+## 6. LANDKARTE.md schreiben
+
+Schreibe die Datei nach dieser Vorlage. Sie enthält **keine Kacheltexte**: die stehen auf der
+Karte und werden dort gepflegt, eine Kopie im Repo würde still veralten.
+
+```markdown
+# Einordnung auf der Landkarte schützenswerter Daten
+
+[Karte mit den Antworten dieses Projekts öffnen](<Link aus Schritt 5>)
+
+Stand: <JJJJ-MM-TT>, eingeordnet von einem KI-Agenten nach
+https://qaware.github.io/schuetzenswerte-daten-landkarte/einordnen.md
+
+| Frage | Antwort | Beleg |
+| --- | --- | --- |
+| <label der Frage> | <Antwort oder „offen"> | <Fundstelle, „nachgefragt" oder „–"> |
+
+## Offen
+
+- <Frage>: <was fehlt, wen man fragen könnte>
+
+Diese Datei hält nur die Antworten. Was daraus folgt, steht auf der Karte hinter dem Link.
+Kein Rechtsrat.
+```
+
+Nenne der Person danach den Link und sage, dass dort unter „Mein Projekt", Reiter „Ergebnis",
+die Kacheln nach Projektphase stehen und sich als Checkliste exportieren lassen.
+
+## 7. Erneut ausführen
+
+Gibt es `LANDKARTE.md` schon, lies sie zuerst. Prüfe jeden Beleg gegen den heutigen Stand und
+nenne die Abweichungen als Liste: welche Antwort sich ändern würde und warum. Überschreibe die
+Datei erst, wenn die Person zugestimmt hat. Antworten, die damals nachgefragt wurden, übernimmst
+du, solange nichts dagegen spricht.
+
+## Erkennungshinweise
+
+Woran man eine Antwort erkennt. Das sind Hinweise, keine Regeln: ein Treffer ist ein Beleg nur,
+wenn er tatsächlich für dieses Projekt gilt und nicht etwa aus einem Beispiel oder Test stammt.
+
+### branche
+
+Steht fast nur in der Dokumentation: Auftraggeber, Fachdomäne, Regulierung, die dort genannt
+wird. Fachbegriffe im Domänenmodell (Police, Schaden, Konto, Patient, Fahrzeug, Behörde) sind ein
+Hinweis, kein Beleg. Im Zweifel nachfragen.
+
+### pb
+
+Felder in Schemata, Modellen oder APIs wie Name, E-Mail, Telefon, Anschrift, Geburtsdatum,
+Kunden- oder Versichertennummer, IP-Adresse, Gerätekennung. Anmeldung von Endnutzern. Eine
+Erwähnung der DSGVO oder einer Auftragsverarbeitung in der Dokumentation.
+
+### daten
+
+Je Option nach dem suchen, was sie benennt: Diagnosen, Gesundheit, Religion oder Biometrie für
+die besonderen Kategorien; Personal- oder Gehaltsdaten; IBAN, Kartennummern, Kontostände;
+Konstruktionsdaten oder Quellcode des Kunden; Mandanten- oder Patientenakten; Verschlusssachen
+oder Daten kritischer Infrastruktur; Kunden- und Produktstammdaten; Log- und Tracing-Pipelines;
+Data Warehouse oder Auswertungen; Prompts, Embeddings, Vektorspeicher.
+
+### cloud
+
+Terraform-Provider `aws`, `azurerm`, `google` und entsprechende Module, Cloud-SDKs in den
+Abhängigkeiten, Managed Services in Helm-Werten oder Konfiguration, Hinweise auf eine Landing
+Zone. Eine reine On-Premises- oder Rechenzentrumsbeschreibung in der Doku belegt „nein".
+
+### ki
+
+Abhängigkeiten auf LLM-Clients oder Frameworks (etwa OpenAI, Anthropic, Bedrock, Azure OpenAI,
+Vertex AI, LangChain, LlamaIndex, Spring AI), Vektordatenbanken, Modelldateien, Trainings- oder
+Feinabstimmungsskripte. KI-Werkzeuge nur in der Entwicklung, etwa Code-Assistenten, zählen nur,
+wenn die Dokumentation sie ausdrücklich zum Projekt rechnet; im Zweifel nachfragen.
+
+### drittland
+
+Regionen außerhalb von EU und EWR in Infrastrukturcode oder Konfiguration. Dienste von Anbietern
+mit Sitz außerhalb der EU für Logging, Monitoring, Fehlerberichte, Tracking, Support oder E-Mail
+sind ein Hinweis, kein Beleg, weil viele eine EU-Region anbieten; nachsehen, welche konfiguriert
+ist. Eine EU-Region allein belegt nicht „nein", wenn der Anbieter Fernzugriff aus dem Drittland
+hat; dann nachfragen.
+
+### nachweis
+
+Steht in der Dokumentation oder im Vertrag, selten im Code: geforderte Zertifizierungen
+(ISO 27001, TISAX, BSI C5, SOC 2), Audits durch den Kunden, Nachweispflichten aus Ausschreibung
+oder Vertrag. Meist nachfragen.
