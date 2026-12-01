@@ -61,7 +61,9 @@ Nur belegte Antworten übernimmst du ohne Rückfrage. Hinweise legst du der Pers
 Bestätigung vor. Was du gar nicht findest, fragst du nach.
 
 Bei einer `multi`-Frage wählst du nur die Optionen, die du belegen kannst oder die bestätigt
-werden. Eine nicht gewählte Option heißt dort „nicht angegeben", nicht „kommt nicht vor".
+werden. Eine nicht gewählte Option heißt dort „nicht angegeben", nicht „kommt nicht vor". Ist
+eine weitere Option denkbar, aber weder belegt noch bestätigt, wählst du sie nicht und nennst
+sie in `LANDKARTE.md` unter „Offen".
 
 ## 4. Nachfragen
 
@@ -108,7 +110,10 @@ https://qaware.github.io/schuetzenswerte-daten-landkarte/einordnen.md
 
 | Frage | Antwort | Beleg |
 | --- | --- | --- |
-| <label der Frage> | <Antwort oder „offen"> | <Fundstelle, „nachgefragt" oder „–"> |
+| <label der Frage> | <Antwort oder „offen"> | <Fundstelle> |
+| <label der Frage> | <Antwort> | <Fundstelle>, bestätigt |
+| <label der Frage> | <Antwort> | nachgefragt |
+| <label der Frage> | offen | – |
 
 ## Offen
 
@@ -117,6 +122,10 @@ https://qaware.github.io/schuetzenswerte-daten-landkarte/einordnen.md
 Diese Datei hält nur die Antworten. Was daraus folgt, steht auf der Karte hinter dem Link.
 Kein Rechtsrat.
 ```
+
+Die Belegspalte nennt die Fundstelle, bei einem bestätigten Hinweis zusätzlich „bestätigt", bei
+einer Antwort allein aus der Rückfrage „nachgefragt". Bei einer `multi`-Frage steht je gewählter
+Option eine Zeile, die Fragespalte bleibt in den Folgezeilen leer.
 
 Nenne der Person danach den Link und sage, dass dort unter „Mein Projekt", Reiter „Ergebnis",
 die Kacheln nach Projektphase stehen und sich als Checkliste exportieren lassen.
@@ -136,8 +145,10 @@ wenn er tatsächlich für dieses Projekt gilt und nicht etwa aus einem Beispiel 
 ### branche
 
 Steht fast nur in der Dokumentation: Auftraggeber, Fachdomäne, Regulierung, die dort genannt
-wird. Fachbegriffe im Domänenmodell (Police, Schaden, Konto, Patient, Fahrzeug, Behörde) sind ein
-Hinweis, kein Beleg. Im Zweifel nachfragen.
+wird. Nennt die Dokumentation ausdrücklich, wessen Geschäft die Anwendung betreibt, etwa „für
+Versicherungsnehmer einer Sachversicherung", ist das ein Beleg. Fachbegriffe im Domänenmodell
+(Police, Schaden, Konto, Patient, Fahrzeug, Behörde) sind nur ein Hinweis. Arbeitet der
+Auftraggeber womöglich als Dienstleister für die Branche, etwa als Makler, nachfragen.
 
 ### pb
 
@@ -171,7 +182,9 @@ wenn die Dokumentation sie ausdrücklich zum Projekt rechnet; im Zweifel nachfra
 Regionen außerhalb von EU und EWR in Infrastrukturcode oder Konfiguration. Dienste von Anbietern
 mit Sitz außerhalb der EU für Logging, Monitoring, Fehlerberichte, Tracking, Support oder E-Mail
 sind ein Hinweis, kein Beleg, weil viele eine EU-Region anbieten; nachsehen, welche konfiguriert
-ist. Eine EU-Region allein belegt nicht „nein", wenn der Anbieter Fernzugriff aus dem Drittland
+ist. Das gilt auch für KI-Schnittstellen: ein Client wie `openai` spricht je nach Konfiguration
+die Anbieter-API direkt oder einen Endpunkt in einer EU-Cloudregion an. Ohne konfigurierten
+Endpunkt nachfragen. Eine EU-Region allein belegt nicht „nein", wenn der Anbieter Fernzugriff aus dem Drittland
 hat; dann nachfragen.
 
 ### nachweis
