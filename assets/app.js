@@ -525,6 +525,22 @@ function copyLink(button) {
     () => bestaetigen(button, false, inPanel ? 'Der Link steht in der Adresszeile.' : ''));
 }
 
+/* Einzeiler für einen KI-Agenten im Projekt-Repo. Die Anleitung liegt neben landkarte.json und
+   wird wie diese öffentlich ausgeliefert, die Adresse kommt deshalb aus meta.quelle. */
+function agentPrompt() {
+  const basis = state.data.meta.quelle.replace(/landkarte\.json$/, '');
+  return `Lies ${basis}einordnen.md und folge der Anleitung, um dieses Projekt auf der `
+    + 'Landkarte einzuordnen.';
+}
+
+function copyAgentPrompt(button) {
+  const text = agentPrompt();
+  if (!navigator.clipboard) { bestaetigen(button, false, text); return; }
+  navigator.clipboard.writeText(text).then(
+    () => bestaetigen(button, true, 'Anweisung für den Agenten kopiert.'),
+    () => bestaetigen(button, false, text));
+}
+
 /* ---------- Belebtes Wasser ---------- */
 
 // Kleiner gesäter Zufallsgenerator (mulberry32), damit die Karte reproduzierbar bleibt
@@ -1347,7 +1363,14 @@ function openHelp() {
       + 'sie weitergibt, gibt die Sicht mit. Beide Exporte holen dieselbe Auswahl als '
       + 'Checkliste oder als Kontext für einen KI-Agenten. Wer einen Agenten die Karte selbst '
       + 'lesen lassen will: die Daten liegen offen als landkarte.json, das Vorgehen steht im '
-      + 'README unter „Die Karte per KI-Agent abfragen“.'));
+      + 'README unter „Die Karte per KI-Agent abfragen“.'),
+    el('p', '„Mit KI-Agent einordnen“ kopiert eine Anweisung für einen KI-Agenten, der in '
+      + 'deinem Projekt-Repo arbeitet. Er liest zuerst die Dokumentation und Wissensbasen, dann '
+      + 'Infrastrukturcode, Abhängigkeiten und Datenschemata, beantwortet die Fragen mit Beleg '
+      + 'und fragt nur nach, was sich dort nicht belegen lässt. Er läuft bei dir, es verlässt '
+      + 'also nichts dein Projekt. Am Ende schreibt er eine kurze Datei LANDKARTE.md mit dem '
+      + 'Link auf diese Karte, den Antworten und ihren Belegen. Kacheltexte kopiert er nicht, '
+      + 'die stehen hier und bleiben hier aktuell.'));
 
   abschnitt('Was die Karte nach dem Filtern zeigt',
     el('p', 'Kräftig gilt für dein Vorhaben sicher. Halb zurückgenommen hängt noch an einer '
@@ -1655,6 +1678,7 @@ function wireInteraction() {
     writeHash();
   };
   document.getElementById('btn-share').onclick = e => copyLink(e.currentTarget);
+  document.getElementById('btn-einordnen').onclick = e => copyAgentPrompt(e.currentTarget);
   document.getElementById('detail-link').onclick = e => copyLink(e.currentTarget);
 
   document.getElementById('btn-help').onclick = openHelp;

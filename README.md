@@ -30,6 +30,7 @@ statt sie zu doppeln.
 - Die Suche findet Titel, Synonyme und Kacheltexte und zeigt die Treffer als Liste unter dem Suchfeld, Enter öffnet den ersten
 - „Auf der Karte zeigen“ in der Detailansicht zoomt auf die Kachel und lässt sie aufleuchten
 - „Mein Projekt“ hebt die Kacheln hervor, die für ein Vorhaben zu klären sind, listet sie nach Projektphase und gibt sie als Markdown heraus: als Checkliste für Menschen oder als Kontext für einen KI-Agenten, siehe unten
+- „Mit KI-Agent einordnen“ kopiert eine Anweisung, mit der ein Agent die Fragen aus dem eigenen Repo beantwortet, siehe unten
 - Jede Frage dort steht anfangs auf „offen“, ist also noch nicht beantwortet und engt nichts ein. Ein Klick auf die gewählte Antwort führt dorthin zurück
 - Aus den Antworten ergeben sich drei Zustände: kräftig heißt gesichert relevant, halb zurückgenommen heißt offen, weil noch eine unbeantwortete Frage darüber entscheidet, blass heißt ausgeschlossen. „nein“ schließt aus und ist deshalb nicht dasselbe wie „offen“
 - Die Adresse enthält die Antworten und die geöffnete Kachel, etwa `#branche=Versicherung&pb=ja&kachel=testdaten`. Wer sie weitergibt, gibt die Sicht mit
@@ -49,6 +50,7 @@ Dann `http://localhost:8000` öffnen. Ein Webserver ist nötig, weil der Viewer
 | --- | --- |
 | `landkarte.json` | die Daten, einzige Quelle der Wahrheit |
 | `index.html` | die Seite |
+| `einordnen.md` | Anleitung für einen KI-Agenten, der ein Projekt-Repo einordnet |
 | `assets/app.js`, `assets/style.css` | der Viewer |
 | | darin `layer-sea`: Wellen, von denen einige langsam atmen, Schiffe und eine Windrose, gesät gestreut, unter der Küste und ohne Ereignisse |
 | `tools/check-landkarte.py` | prüft die Daten, von Hand laufen lassen |
@@ -164,7 +166,8 @@ Wer mehr als sechs Kacheln in einem Bereich braucht, teilt den Bereich.
 ## Die Karte per KI-Agent abfragen
 
 Die Karte ist bewusst eine einzelne offene Datei, damit ein Agent sie ohne Umweg lesen kann.
-Es gibt zwei Wege, und sie unterscheiden sich darin, wer filtert.
+Es gibt drei Wege. Die ersten beiden unterscheiden sich darin, wer filtert, der dritte darin,
+wer die Fragen beantwortet.
 
 ### Den Agenten selbst lesen lassen
 
@@ -216,6 +219,28 @@ und Kundenfrage als Aufgabenliste für Menschen, nach Projektphase geordnet, der
 
 Beide Schaltflächen legen den Inhalt in die Zwischenablage und laden nur dann eine Datei
 herunter, wenn das Kopieren nicht möglich ist, etwa weil die Seite nicht über HTTPS läuft.
+
+### Das eigene Projekt einordnen lassen
+
+Wer die Fragen nicht selbst beantworten möchte, soweit Dokumentation und Code sie schon
+beantworten: unter „Mein Projekt“ **Mit KI-Agent einordnen** drücken und den kopierten Satz einem
+Agenten im Projekt-Repo geben, oder direkt:
+
+```
+Lies https://qaware.github.io/schuetzenswerte-daten-landkarte/einordnen.md und folge der
+Anleitung, um dieses Projekt auf der Landkarte einzuordnen.
+```
+
+Der Agent liest zuerst Dokumentation und Wissensbasen, dann Infrastrukturcode, Abhängigkeiten
+und Datenschemata, beantwortet die Fragen aus `filters` mit Beleg und fragt in einer Runde nach,
+was sich nicht belegen lässt. Er läuft lokal; nach außen geht nur der Abruf von
+`landkarte.json`.
+
+Ergebnis ist `LANDKARTE.md` im Projekt-Repo: der Link auf die Karte mit den Antworten im
+Fragment, je Antwort der Beleg, und was offen ist. **Kacheltexte stehen dort nicht.** Ein Abbild
+der Karte im Projekt würde still veralten; die Antworten dagegen gehören zum Projekt und ändern
+sich nur mit ihm. Wer den Agenten später erneut laufen lässt, bekommt die Abweichungen genannt,
+bevor etwas überschrieben wird.
 
 ## Reifegrad der Archipele
 

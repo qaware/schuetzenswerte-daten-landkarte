@@ -13,6 +13,7 @@ Veröffentlichungen prüfen, siehe CLAUDE.md.
 """
 import json
 import pathlib
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -43,6 +44,11 @@ def main():
     for tid, tile in data["tiles"].items():
         for ref in tile.get("quellen", []):
             uses.setdefault(ref["url"], []).append(tid)
+    # Die Anleitung für Agenten nennt Adressen, die ein Agent aufruft, darunter die eigene.
+    # Die Seitenadresse mit Fragment ist ein Beispiel und wird ohne Fragment abgerufen.
+    anleitung = (ROOT / "einordnen.md").read_text(encoding="utf-8")
+    for url in re.findall(r"https?://[^\s)`<>\"]+", anleitung):
+        uses.setdefault(url.split("#")[0], []).append("einordnen.md")
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = dict(zip(uses, pool.map(fetch, uses)))

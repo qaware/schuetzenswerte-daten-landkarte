@@ -573,6 +573,18 @@ button.ghost { background: transparent; }
 #project .sheet-foot #btn-agent { flex: 1 1 auto; justify-content: center; }
 #project .sheet-foot button.done { border-color: #5d8a3a; }
 #project .sheet-foot button.primary.done { background: #3f6b2a; border-color: #3f6b2a; }
+#btn-einordnen {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  border-color: #c9bea3;
+  background: #fbf9f3;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+#btn-einordnen:hover { background: #fff; }
+#btn-einordnen.done { border-color: #5d8a3a; }
 #export-status { flex: 1 1 100%; margin: 0; min-height: 1.2em; font-size: 12.5px; }
 #export-status:empty { display: none; }
 

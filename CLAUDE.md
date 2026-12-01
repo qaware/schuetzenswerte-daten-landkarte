@@ -581,6 +581,34 @@ steht dafür im README in einer Zeile.
 `plain()` läuft über jeden Text, der in den Export geht, sonst landen die weichen Trennzeichen aus
 den Daten im Prompt.
 
+## Einordnung durch einen Agenten
+
+`einordnen.md` ist die Anleitung für einen Agenten, der ein Projekt-Repo einordnet: Fragen mit
+Beleg aus Doku und Code beantworten, den Rest nachfragen, `LANDKARTE.md` schreiben. Der Knopf
+„Mit KI-Agent einordnen“ kopiert nur einen Satz, der auf die Datei zeigt. Vorbild war der
+Installations-Wizard von PostHog; ein `npx`-Werkzeug wurde verworfen, weil es API-Schlüssel und
+einen Build bräuchte und die Filterregel ein zweites Mal nachbilden würde.
+
+Die Datei ist Schnittstelle wie `meta.quelle`: ihre Adresse steht im kopierten Satz und in jeder
+`LANDKARTE.md` da draußen. Vier Regeln:
+
+**Kein Front Matter.** Pages setzt Markdown mit Front Matter über Jekyll zu HTML um, der Agent
+bekäme dann keine Rohdatei. Das Prüfskript meldet es als Fehler.
+
+**Keine Optionen in der Anleitung.** Der Agent liest Fragen und Beschriftungen aus `filters`.
+Eine neue Frage bleibt damit eine Datenänderung; ergänzt wird nur ein Abschnitt `### <id>` unter
+„Erkennungshinweise“. Fehlt er, meldet das Prüfskript einen Hinweis.
+
+**`LANDKARTE.md` hält nur Antworten**, keine Kacheltexte, aus demselben Grund, aus dem
+`standalone.html` entfernt wurde. Gefiltert wird allein auf der Seite hinter dem Link.
+
+**Der Link wird kodiert, nicht von Hand gebaut.** „Zahlungs- & Kontodaten“ verliert sonst alles
+hinter dem `&`; gemessen fiel die Antwort dann still weg.
+
+Erprobt wurde die Anleitung an einem erfundenen Repo, nicht an einem echten Projekt: zwei Läufe
+eines frischen Agenten, der zweite nach einer Änderung, die eine Abweichung erzeugen sollte. Die
+Unklarheiten, die er meldete, stehen jetzt in der Anleitung. Wer sie ändert, wiederholt das.
+
 ## Beschriftungen über der Karte
 
 `#titleblock`, `#legend` und `#count` liegen über der Karte und standen deshalb mal auf dem
