@@ -12,6 +12,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -210,6 +211,15 @@ def check_einordnen(data, problems, warnings):
     for q in data["filters"]:
         if q["id"] not in headings:
             warnings.append(f"einordnen.md: kein Erkennungshinweis für Frage {q['id']}")
+
+    # Agenten übernehmen das Muster des Beispiel-Links, er muss also gültige Antworten tragen.
+    labels = {q["id"]: {o["label"] for o in q["options"]} for q in data["filters"]}
+    for frag in re.findall(r"https?://\S*?#(\S+)", text):
+        for key, value in urllib.parse.parse_qsl(frag):
+            if key not in labels:
+                problems.append(f"einordnen.md: Beispiel-Link nennt unbekannte Frage {key}")
+            elif value not in labels[key]:
+                problems.append(f"einordnen.md: Beispiel-Link, {key}={value} ist keine Antwort")
 
 
 def report(problems, warnings):

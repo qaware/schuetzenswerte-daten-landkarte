@@ -614,6 +614,19 @@ Beschriftungen umformulieren und `readHash` nur exakte Beschriftungen annimmt.
 **Der Link wird kodiert, nicht von Hand gebaut.** „Zahlungs- & Kontodaten“ verliert sonst alles
 hinter dem `&`; gemessen fiel die Antwort dann still weg.
 
+**Änderungen an `einordnen.md` werden geprüft wie Code.** Die Datei wird zur Laufzeit geladen
+und als Anweisung ausgeführt, in jedem Projekt-Repo, das den Satz verwendet. Wer `main`
+beschreiben kann, steuert damit fremde Agenten; die Grenze „nur `LANDKARTE.md` schreiben" steht
+nur im Text.
+
+Zwei Knöpfe im Panel tragen die Funken: „Mit KI-Agent einordnen" im Reiter „Fragen" und „Für
+KI-Agent" im Fuß. Beide haben mit KI zu tun, die Beschriftung unterscheidet sie, und ein
+eigenes Zeichen für „Agent liest Repo" gibt es nicht. Das ist so gewollt.
+
+Das Prüfskript zerlegt den Beispiel-Link in `einordnen.md` und vergleicht ihn mit `filters`.
+Wird eine Beschriftung darin umbenannt, schlägt es an; Agenten übernehmen das Muster des
+Beispiels.
+
 Erprobt wurde die Anleitung an einem erfundenen Repo, nicht an einem echten Projekt: zwei Läufe
 eines frischen Agenten, der zweite nach einer Änderung, die eine Abweichung erzeugen sollte. Die
 Unklarheiten, die er meldete, stehen jetzt in der Anleitung. Wer sie ändert, wiederholt das.
