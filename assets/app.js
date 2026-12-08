@@ -533,12 +533,19 @@ function agentPrompt() {
     + 'Projekt auf der Landkarte einzuordnen.';
 }
 
-function copyAgentPrompt(button) {
+/* Zwei Knöpfe kopieren denselben Satz, einer im Titelblock, einer im Panel. Jeder meldet an
+   seiner eigenen Stelle, weil eine Meldung im geschlossenen Panel niemand sieht. Ohne
+   Zwischenablage steht der Satz selbst dort, zum Markieren. */
+function copyAgentPrompt(button, statusId) {
   const text = agentPrompt();
-  if (!navigator.clipboard) { bestaetigen(button, false, text); return; }
-  navigator.clipboard.writeText(text).then(
-    () => bestaetigen(button, true, 'Anweisung für den Agenten kopiert.'),
-    () => bestaetigen(button, false, text));
+  const status = document.getElementById(statusId);
+  const melden = ok => {
+    bestaetigen(button, ok);
+    status.textContent = ok ? 'Anweisung kopiert. Gib sie einem KI-Agenten in deinem '
+      + 'Projekt-Repo, etwa Claude Code, Copilot oder Cursor.' : text;
+  };
+  if (!navigator.clipboard) { melden(false); return; }
+  navigator.clipboard.writeText(text).then(() => melden(true), () => melden(false));
 }
 
 /* ---------- Belebtes Wasser ---------- */
@@ -1679,7 +1686,10 @@ function wireInteraction() {
     writeHash();
   };
   document.getElementById('btn-share').onclick = e => copyLink(e.currentTarget);
-  document.getElementById('btn-einordnen').onclick = e => copyAgentPrompt(e.currentTarget);
+  document.getElementById('btn-einordnen').onclick = e =>
+    copyAgentPrompt(e.currentTarget, 'export-status');
+  document.getElementById('btn-start-ki').onclick = e =>
+    copyAgentPrompt(e.currentTarget, 'start-status');
   document.getElementById('detail-link').onclick = e => copyLink(e.currentTarget);
 
   document.getElementById('btn-help').onclick = openHelp;
@@ -1732,6 +1742,9 @@ const ICONS = {
   external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8'
     + 'a2 2 0 0 1 2-2h6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  folderSearch: '<path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2'
+    + 'a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><circle cx="17" cy="17" r="3"/>'
+    + '<path d="m21 21-1.9-1.9"/>',
   pin: '<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
 };
 

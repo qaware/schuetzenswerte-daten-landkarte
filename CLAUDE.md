@@ -619,9 +619,13 @@ und als Anweisung ausgeführt, in jedem Projekt-Repo, das den Satz verwendet. We
 beschreiben kann, steuert damit fremde Agenten; die Grenze „nur `LANDKARTE.md` schreiben" steht
 nur im Text.
 
-Zwei Knöpfe im Panel tragen die Funken: „Mit KI-Agent einordnen" im Reiter „Fragen" und „Für
-KI-Agent" im Fuß. Beide haben mit KI zu tun, die Beschriftung unterscheidet sie, und ein
-eigenes Zeichen für „Agent liest Repo" gibt es nicht. Das ist so gewollt.
+„Mit KI-Agent einordnen" steht zweimal: im Titelblock neben „Mein Projekt einordnen", weil
+dort alle anfangen, und im Reiter „Fragen". Im Panel allein hat ihn niemand gefunden. Er trägt
+Ordner mit Lupe, nicht die Funken: die gehören dem Export „KI-Kontext" im Fuß, und zwei
+gleich aussehende KI-Knöpfe mit verschiedener Aufgabe wurden verwechselt. Der Unterschied steckt
+auch im Verb: einordnen heißt, der Agent liest dein Repo; kopieren heißt, die Karte gibt dir
+Text. Der Export heißt nur „KI-Kontext", mit „kopieren" brach der Fuß in eine zweite Zeile. Jeder der beiden Einordnen-Knöpfe meldet an seiner eigenen Stelle, im Titelblock in
+`#start-status`, weil eine Meldung im geschlossenen Panel niemand sieht.
 
 Das Prüfskript zerlegt den Beispiel-Link in `einordnen.md` und vergleicht ihn mit `filters`.
 Wird eine Beschriftung darin umbenannt, schlägt es an; Agenten übernehmen das Muster des
@@ -668,7 +672,7 @@ wo ihn niemand las; er steht jetzt in der Hilfe, und der Knopf trägt einen titl
 ## Icons
 
 Wenige, und nur wo es ein eingeführtes Zeichen gibt: Kette für Link, Klemmbrett für die
-Checkliste, Funken für KI, Pfeil zurück, Lupe, Fragezeichen, Zoom, Pfeil nach draußen für
+Checkliste, Funken für den KI-Kontext, Ordner mit Lupe für „Agent liest dein Repo“, Pfeil zurück, Lupe, Fragezeichen, Zoom, Pfeil nach draußen für
 Links, die die Karte verlassen. Sie stehen als Pfade in `ICONS` in `assets/app.js`, nach
 Lucide (ISC), und werden über `data-icon` gesetzt; kein Icon-Font und keine Bibliothek, weil
 es keinen Build-Schritt gibt. **Ein Icon ersetzt keine Beschriftung**, außer bei den

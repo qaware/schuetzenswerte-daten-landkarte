@@ -33,7 +33,12 @@
     <div id="start-hint">
       <p>Wo anfangen? Sag, was du über dein Vorhaben weißt. Die Karte zeigt dann, was gilt und
         wann es zu klären ist.</p>
-      <button id="btn-start" type="button" data-icon="sliders">Mein Projekt einordnen</button>
+      <div class="start-actions">
+        <button id="btn-start" type="button" data-icon="sliders">Mein Projekt einordnen</button>
+        <button id="btn-start-ki" type="button" data-icon="folderSearch"
+                title="Kopiert eine Anweisung für einen KI-Agenten, der dein Repo liest und die Fragen mit Beleg beantwortet">Mit KI-Agent einordnen</button>
+      </div>
+      <p id="start-status" aria-live="polite"></p>
     </div>
   </header>
 
@@ -77,7 +82,7 @@
       <div id="pane-fragen" role="tabpanel" aria-labelledby="tab-fragen">
         <p class="hint">Beantworte, was du weißt, oder lass einen KI-Agenten dein Repo lesen.
           Jede Antwort wirkt sofort, der Rest bleibt „offen“.</p>
-        <button id="btn-einordnen" type="button" data-icon="sparkles"
+        <button id="btn-einordnen" type="button" data-icon="folderSearch"
                 title="Kopiert eine Anweisung für einen KI-Agenten, der dein Repo liest und die Fragen mit Beleg beantwortet">Mit KI-Agent einordnen</button>
         <div id="project-fields"></div>
       </div>
@@ -90,7 +95,7 @@
     <footer class="sheet-foot">
       <button id="btn-export" type="button" class="primary" data-icon="clipboard">Checkliste kopieren</button>
       <button id="btn-agent" type="button" data-icon="sparkles"
-              title="Ausgewählte Kacheln mit Text, zum Einfügen in einen Prompt">Für KI-Agent</button>
+              title="Ausgewählte Kacheln mit Text, zum Einfügen in einen Prompt">KI-Kontext</button>
       <button id="btn-share" type="button" class="icon-btn" data-icon="link"
               aria-label="Link zu dieser Auswahl kopieren" title="Link zu dieser Auswahl kopieren"></button>
       <p class="hint" id="export-status" aria-live="polite"></p>

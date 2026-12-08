@@ -274,7 +274,28 @@ body.world .area-label { opacity: 0; }
   padding: 7px 12px;
 }
 #btn-start:hover { background: #fff; }
-#stage:has(#project:not([hidden])) #btn-start { display: none; }
+.start-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Zweiter Einstieg: gleicher Rang im Text, aber als Umriss, damit „Mein Projekt einordnen“
+   der Hauptweg bleibt. */
+#btn-start-ki {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border-color: #6f8a92;
+  color: var(--paper);
+  font-size: 13.5px;
+  padding: 7px 12px;
+}
+#btn-start-ki:hover { border-color: var(--paper); }
+#btn-start-ki.done { border-color: #8fbf6a; }
+/* Kontrast gegen den Schleier über Sand wie #start-hint. Ohne Zwischenablage steht hier der
+   Satz selbst, deshalb nimmt die Zeile Zeiger an und lässt sich markieren. */
+#start-status { margin: 8px 0 0; pointer-events: auto; user-select: text; }
+#start-status:empty { display: none; }
+#stage:has(#project:not([hidden])) .start-actions,
+#stage:has(#project:not([hidden])) #start-status { display: none; }
 
 #toolbar {
   position: absolute;

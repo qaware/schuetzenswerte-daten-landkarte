@@ -210,11 +210,11 @@ bei Fristen und Anwendbarkeit auf die Quelle verweisen statt etwas zu behaupten.
 ### Den Kontext fertig mitnehmen
 
 Wer nicht möchte, dass der Agent selbst filtert: unter „Mein Projekt“ das Vorhaben beantworten
-und **Als Agenten-Kontext kopieren** drücken. In der Zwischenablage liegt dann Markdown mit den
+und **KI-Kontext** drücken. In der Zwischenablage liegt dann Markdown mit den
 ausgewählten Kacheln samt `what`, `why`, `when`, Phase und Kundenfrage, gruppiert nach Dimension, mit Quellenangabe
 und Disclaimer im Kopf. Für ein typisches Vorhaben sind das etwa 17.000 Token.
 
-Der Unterschied zur Schaltfläche daneben: **Als Checkliste kopieren** gibt Titel, Begründung
+Der Unterschied zur Schaltfläche daneben: **Checkliste kopieren** gibt Titel, Begründung
 und Kundenfrage als Aufgabenliste für Menschen, nach Projektphase geordnet, der Agenten-Kontext gibt die Texte mit.
 
 Beide Schaltflächen legen den Inhalt in die Zwischenablage und laden nur dann eine Datei
@@ -223,7 +223,8 @@ herunter, wenn das Kopieren nicht möglich ist, etwa weil die Seite nicht über 
 ### Das eigene Projekt einordnen lassen
 
 Wer die Fragen nicht selbst beantworten möchte, soweit Dokumentation und Code sie schon
-beantworten: unter „Mein Projekt“ **Mit KI-Agent einordnen** drücken und den kopierten Satz einem
+beantworten: **Mit KI-Agent einordnen** drücken, auf der Startansicht neben „Mein Projekt
+einordnen“ oder im Panel im Reiter „Fragen“, und den kopierten Satz einem
 Agenten im Projekt-Repo geben, oder direkt:
 
 ```
